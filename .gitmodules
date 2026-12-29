@@ -1,0 +1,8 @@
+[submodule "linux"]
+	path = linux
+	url = https://github.com/PipeBWrite/linux.git
+	branch = AE
+[submodule "ae_artifact"]
+	path = ae_artifact
+	url = https://github.com/PipeBWrite/ae_artifact.git
+	branch = AE
