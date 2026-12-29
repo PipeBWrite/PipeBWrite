@@ -1,6 +1,14 @@
 # PipeBWrite
 
-This repository serves as the top-level entry point for **PipeBWrite**, linking the kernel implementation and the artifact evaluation (AE) suite via both direct links and Git submodules.
+**PipeBWrite: Shortening the Buffered Write Critical Path with Deferred Non-Critical Steps**  
+*25th USENIX Conference on File and Storage Technologies (FAST '27)*
+
+> **Paper:** [https://www.usenix.org/conference/fast27/presentation/chen-luofan](https://www.usenix.org/conference/fast27/presentation/chen-luofan)  
+> **Authors:** Luofan Chen, Jiyang Wang, Guoyu Wang, and Chongzhuo Yang (*University of Science and Technology of China*); Sam H. Noh (*Virginia Tech*); Kang Chen (*Tsinghua University*); Cheng Li (*University of Science and Technology of China; Institute of Artificial Intelligence, Hefei Comprehensive National Science Center*)
+
+PipeBWrite is a transparent buffered write scheme in the Linux Virtual File System (VFS) layer that retains the synchronous buffered I/O interface while decomposing buffered writes into a two-stage pipeline—keeping only the critical data copy on the foreground path and offloading non-critical kernel bookkeeping to background threads while preserving POSIX semantics.
+
+This repository serves as the top-level entry point for PipeBWrite, referencing both the kernel implementation and the artifact evaluation (AE) suite via direct links and Git submodules.
 
 ## Repositories
 
@@ -45,3 +53,15 @@ cd ae_artifact
 ## Build & Evaluation Instructions
 
 For full environment setup, kernel build/installation, preflight checks, running benchmarks, and generating paper figures, please refer to the [Artifact Evaluation README](https://github.com/PipeBWrite/ae_artifact#readme) (`ae_artifact/README.md`).
+
+## Citation
+
+```bibtex
+@inproceedings{chen2027pipebwrite,
+  author    = {Luofan Chen and Jiyang Wang and Guoyu Wang and Chongzhuo Yang and Sam H. Noh and Kang Chen and Cheng Li},
+  title     = {{PipeBWrite}: Shortening the Buffered Write Critical Path with Deferred Non-Critical Steps},
+  booktitle = {25th USENIX Conference on File and Storage Technologies (FAST '27)},
+  year      = {2027},
+  url       = {https://www.usenix.org/conference/fast27/presentation/chen-luofan}
+}
+```
